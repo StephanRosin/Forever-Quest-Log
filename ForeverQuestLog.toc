@@ -52,6 +52,7 @@ QuestDialog.lua
 QuestLogStyle.lua
 Focus.lua
 Keys.lua
+Options\GoldArt.lua
 Options\Style.lua
 Options\Widgets.lua
 Options\Window.lua
