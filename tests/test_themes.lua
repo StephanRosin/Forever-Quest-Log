@@ -853,7 +853,11 @@ check("classic 2.0: gold frame", art.frame[1]:IsShown() and file(art.frame[1]), 
 check("classic 2.0: title band stretched", file(art.band) .. " " .. tostring(art.band:GetHorizTile()), "Classic2Banner false")
 check("classic 2.0: the options window's corners", art.ornaments[1]:IsShown() and file(art.ornaments[1]), "Classic2CornerLarge")
 check("classic 2.0: arms as wide as the frame", art.ornaments[1]:GetWidth(), 22)
-check("classic 2.0: filigree low in the tracker", art.watermark:IsShown() and file(art.watermark), "Classic2Watermark")
+-- The filigree only in empty room below the list, never behind quests.
+check("classic 2.0: filigree in the empty room", art.watermark:IsShown() and file(art.watermark), "Classic2Watermark")
+frame.themeWatermark = 40
+ns.Themes.DrawArt(frame, ns.Themes.ArtBox(frame), { style = "FLAT", size = 1 }, 30)
+check("classic 2.0: no filigree behind a full list", art.watermark:IsShown(), false)
 check("classic 2.0: heading end", ns.Themes.HeadingEnd() and ns.Themes.HeadingEnd():match("[^\\]+$"), "Classic2HeadingEnd")
 check("classic 2.0: no band ornament under the tracker's buttons", art.bannerOrnament:IsShown(), false)
 check("classic 2.0: its own icons", ns.Media.Icon("Gear"):match("[^\\]+$"), "Classic2IconGear.tga")

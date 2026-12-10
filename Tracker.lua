@@ -412,7 +412,8 @@ local function applyLook()
     }
     local box = ns.Themes.ArtBox(frame)
     ns.Border.Draw(frame, box, look)
-    frame.themeWatermark = true
+    -- The filigree only in the empty room below the list, never behind it.
+    frame.themeWatermark = math.max(0, view - content)
     ns.Themes.DrawArt(frame, box, look, topHeight())
 end
 

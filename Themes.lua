@@ -822,17 +822,18 @@ end
 -- owner's art around box for the current theme; look is the one just given
 -- to Border.Draw (the ring's extent), top the height of a header the shade
 -- leaves out.
--- The theme's faint filigree low in a big window (owner.themeWatermark:
--- the tracker), and its band's ornamented right end where no buttons sit
+-- The theme's faint filigree in the empty room low in a big window
+-- (owner.themeWatermark: its height, the tracker's below its list), and its band's ornamented right end where no buttons sit
 -- there (owner.themeBannerOrnament: the focus frame).
 local function placeExtras(a, box, art, owner, top)
     local id = Lib.THEMES[Themes.Current()] or {}
-    local mark = art.watermark and owner.themeWatermark and id.watermark
+    local room = art.watermark and owner.themeWatermark or 0
+    local size = math.min(owner:GetWidth() * 0.7, 180, room - 16)
+    local mark = size >= 60 and id.watermark or nil
     a.watermark:SetShown(mark ~= nil)
     if mark then
-        local size = math.min(box:GetWidth() * 0.7, 180)
         a.watermark:ClearAllPoints()
-        a.watermark:SetPoint("BOTTOM", box, "BOTTOM", 0, 24)
+        a.watermark:SetPoint("BOTTOM", box, "BOTTOM", 0, 8)
         a.watermark:SetSize(size, size)
         a.watermark:SetTexture(Lib.Texture(mark))
         a.watermark:SetAlpha(id.watermarkAlpha or 1)
