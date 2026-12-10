@@ -14,6 +14,7 @@ ns.GoldArt = {
     Field = { w = 117, h = 44, tw = 128, th = 64, l = 10, r = 10, t = 10, b = 10 },
     Frame = { w = 720, h = 482, tw = 1024, th = 512, l = 111, r = 111, t = 111, b = 111 },
     HeaderLine = { w = 527, h = 12, tw = 1024, th = 16, l = 5, r = 29, t = 0, b = 0 },
+    IconAbandoned = { w = 38, h = 36, tw = 64, th = 64, l = 0, r = 0, t = 0, b = 0 },
     IconAdvanced = { w = 35, h = 36, tw = 64, th = 64, l = 0, r = 0, t = 0, b = 0 },
     IconBackground = { w = 23, h = 36, tw = 32, th = 64, l = 0, r = 0, t = 0, b = 0 },
     IconBars = { w = 57, h = 36, tw = 64, th = 64, l = 0, r = 0, t = 0, b = 0 },

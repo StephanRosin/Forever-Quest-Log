@@ -635,7 +635,7 @@ local BUTTON_H, BUTTON_W, BUTTON_GAP = 24, 140, 8
 -- (the list changes outside the window). Rows are pooled, frames cannot go.
 local ABANDONED_ROW_H, MAP_BUTTON_W, REMOVE_BUTTON_W = 38, 150, 150
 local function buildAbandoned(page)
-    local header = Widgets.Header(page, L.ABANDONED_TITLE)
+    local header = Widgets.Header(page, L.ABANDONED_TITLE, "IconAbandoned")
     header:SetPoint("TOPLEFT", page, "TOPLEFT", 0, -PAGE_TOP)
     header:SetPoint("TOPRIGHT", page, "TOPRIGHT", 0, -PAGE_TOP)
     local hint = Style.Text(page, 11, "muted")
@@ -823,6 +823,10 @@ local HEADER_KEYWORDS = {
     { "BAR", "IconBars" },
     { "MAP", "IconMap" },
     { "XP", "IconLevel" },
+    -- Later additions: only headers nothing above matches (no icon while an addon lacks the art).
+    { "DETAIL", "IconBreakdown" },
+    { "_AGE", "IconCastbar" },
+    { "COPY", "IconCopy" },
 }
 
 local function headerIcon(page, opt)
