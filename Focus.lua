@@ -72,7 +72,8 @@ local function savePosition()
         [cfg.key("y")] = math.floor(y + 0.5) })
 end
 
-local function applyLook(top)
+-- ornament: the title band's ornamented end may show (no tag, no item there).
+local function applyLook(top, ornament)
     Media.ApplyBackground(frame.bg, G("bgMode"), G("bgColor"), G("bgAlpha") / 100, G("bgTexture"))
     local radius = ns.Corners.Clamp(G("cornerRadius"), frame:GetWidth(), frame:GetHeight())
     ns.Corners.Fit(frame.clip, frame, radius, { frame.bg })
@@ -83,7 +84,7 @@ local function applyLook(top)
     }
     local box = ns.Themes.ArtBox(frame)
     ns.Border.Draw(frame, box, look)
-    frame.themeBannerOrnament = true
+    frame.themeBannerOrnament = ornament == true
     ns.Themes.DrawArt(frame, box, look, top)
 end
 
@@ -162,7 +163,8 @@ function Focus.Layout()
     if G("hideInCombat") and InCombatLockdown() then frame:Hide() end
     place()
     -- The banner from the frame's inner edge, its middle on the title's.
-    applyLook(banner and math.floor(row.title:GetStringHeight() + 2 * pad - inset + 0.5) or nil)
+    applyLook(banner and math.floor(row.title:GetStringHeight() + 2 * pad - inset + 0.5) or nil,
+        not hasItem and not row.tag:IsShown())
     layoutUnlocked()
     frame:SetAlpha(G("alpha") / 100)
     placeItem(q, hasItem)
