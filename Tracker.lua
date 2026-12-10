@@ -412,6 +412,7 @@ local function applyLook()
     }
     local box = ns.Themes.ArtBox(frame)
     ns.Border.Draw(frame, box, look)
+    frame.themeWatermark = true
     ns.Themes.DrawArt(frame, box, look, topHeight())
 end
 

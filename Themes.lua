@@ -182,7 +182,10 @@ Themes.SPECS = Lib.Specs({
             zoneColor = { 1, 0.82, 0 }, titleColor = { 0.96, 0.93, 0.86 },
             objectiveColor = { 0.82, 0.8, 0.76 }, objectiveDoneColor = { 0.55, 0.53, 0.5 },
             doneColor = { 0.45, 0.85, 0.3 } },
-        art = { ornamentSize = 16, ornamentInset = 0, band = {} },
+        -- The options window's own corners (Lib ornamentLarge): sized so their arms
+        -- match the 6 px frame band (6 / ornamentLargeArm = 22).
+        art = { ornament = Lib.THEMES.CLASSIC2.ornamentLarge, ornamentSize = 22, ornamentInset = 0, band = {},
+            watermark = true, bannerOrnament = true, headingEnd = true },
         icons = { idle = { 0.85, 0.85, 0.85 }, hover = { 1, 1, 1 }, on = { 1, 1, 1 }, off = { 0.5, 0.5, 0.5 },
             grip = { 0.85, 0.85, 0.85 } },
     },
@@ -622,6 +625,9 @@ local function artOf(owner)
     -- outside it, the ornaments over the frame.
     for i = 1, 4 do a.frame[i] = owner:CreateTexture(nil, "OVERLAY", nil, 6) end
     for i = 1, 4 do a.ornaments[i] = owner:CreateTexture(nil, "OVERLAY", nil, 7) end
+    -- Classic 2.0's watermark (under every text) and the band's ornamented end.
+    a.watermark = owner:CreateTexture(nil, "BORDER", nil, 4)
+    a.bannerOrnament = owner:CreateTexture(nil, "BORDER", nil, 3)
     owner.themeArt = a
     return a
 end
@@ -816,6 +822,41 @@ end
 -- owner's art around box for the current theme; look is the one just given
 -- to Border.Draw (the ring's extent), top the height of a header the shade
 -- leaves out.
+-- The theme's faint filigree low in a big window (owner.themeWatermark:
+-- the tracker), and its band's ornamented right end where no buttons sit
+-- there (owner.themeBannerOrnament: the focus frame).
+local function placeExtras(a, box, art, owner, top)
+    local id = Lib.THEMES[Themes.Current()] or {}
+    local mark = art.watermark and owner.themeWatermark and id.watermark
+    a.watermark:SetShown(mark ~= nil)
+    if mark then
+        local size = math.min(box:GetWidth() * 0.7, 180)
+        a.watermark:ClearAllPoints()
+        a.watermark:SetPoint("BOTTOM", box, "BOTTOM", 0, 24)
+        a.watermark:SetSize(size, size)
+        a.watermark:SetTexture(Lib.Texture(mark))
+        a.watermark:SetAlpha(id.watermarkAlpha or 1)
+    end
+    local h = bandHeight(art, top)
+    local orn = art.bannerOrnament and owner.themeBannerOrnament and a.band:IsShown() and h > 0 and id.bannerOrnament
+    a.bannerOrnament:SetShown(orn ~= nil and orn ~= false)
+    if orn then
+        a.bannerOrnament:ClearAllPoints()
+        a.bannerOrnament:SetPoint("TOPRIGHT", box, "TOPRIGHT", 0, 0)
+        a.bannerOrnament:SetSize(math.floor(h * id.bannerOrnamentAspect + 0.5), h)
+        a.bannerOrnament:SetTexture(Lib.Texture(orn))
+    end
+end
+
+-- The scroll at a heading line's right end (Classic 2.0's headingEnd):
+-- texture and width per height, or nil.
+function Themes.HeadingEnd()
+    local art = Themes.Spec(Themes.Current()).art
+    local id = Lib.THEMES[Themes.Current()]
+    if not (art and art.headingEnd and id and id.headingEnd) then return nil end
+    return Lib.Texture(id.headingEnd), id.headingEndAspect
+end
+
 function Themes.DrawArt(owner, box, look, top)
     local art = Themes.Spec(Themes.Current()).art
     if not art and not owner.themeArt then return end
@@ -827,6 +868,7 @@ function Themes.DrawArt(owner, box, look, top)
     placeOrnaments(a.ornaments, box, art, extent + frame)
     placeShade(a.shade, box, art, top)
     placeBand(a, box, art, top)
+    placeExtras(a, box, art, owner, top)
     for _, strip in ipairs(a.shadow) do strip:SetShown(art.hardShadow ~= nil) end
     if art.hardShadow then placeShadow(a.shadow, box, art.hardShadow) end
 end

@@ -265,7 +265,21 @@ function Rows.LayoutZone(row, entry, width, key, onToggle, cfg)
     if Media.ThemeIcon(chevron) then row.chevron:SetVertexColor(1, 1, 1) else row.chevron:SetVertexColor(c[1], c[2], c[3]) end
     layoutListButtons(row, entry, c)
     row.rule:SetColorTexture(1, 1, 1, 1)
-    row.rule:SetGradient("HORIZONTAL", CreateColor(0.78, 0.59, 0.13, 0.4), CreateColor(0.78, 0.59, 0.13, 0))
+    local endTex, aspect = ns.Themes.HeadingEnd()
+    -- A theme's scroll at the line's right end (Classic 2.0), made when first asked.
+    if not row.ruleEnd then
+        row.ruleEnd = row:CreateTexture(nil, "ARTWORK")
+        row.ruleEnd:SetPoint("BOTTOMRIGHT", row.rule, "RIGHT", 0, -1)
+    end
+    row.ruleEnd:SetShown(endTex ~= nil)
+    if endTex then
+        -- Solid up to the scroll, as the options windows' section lines.
+        row.rule:SetGradient("HORIZONTAL", CreateColor(0.78, 0.59, 0.13, 0.55), CreateColor(0.78, 0.59, 0.13, 0.55))
+        row.ruleEnd:SetTexture(endTex)
+        row.ruleEnd:SetSize(math.floor(8 * aspect + 0.5), 8)
+    else
+        row.rule:SetGradient("HORIZONTAL", CreateColor(0.78, 0.59, 0.13, 0.4), CreateColor(0.78, 0.59, 0.13, 0))
+    end
     row.name:SetAlpha(0.9)
     row.chevron:SetAlpha(0.8)
     local h = math.max(Rows.ZONE_H, row.name:GetStringHeight() + 8)

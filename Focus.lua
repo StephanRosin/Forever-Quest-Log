@@ -83,6 +83,7 @@ local function applyLook(top)
     }
     local box = ns.Themes.ArtBox(frame)
     ns.Border.Draw(frame, box, look)
+    frame.themeBannerOrnament = true
     ns.Themes.DrawArt(frame, box, look, top)
 end
 
