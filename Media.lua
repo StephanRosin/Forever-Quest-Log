@@ -7,7 +7,17 @@ local Media = {}
 ns.Media = Media
 
 local MEDIA = "Interface\\AddOns\\ForeverQuestLog\\Media\\"
-function Media.Icon(name) return MEDIA .. "Icon" .. name .. ".tga" end
+-- Our own icon file, whatever the theme.
+function Media.OwnIcon(name) return MEDIA .. "Icon" .. name .. ".tga" end
+
+-- The theme's own drawing of the icon (Classic 2.0's embossed gold), or nil.
+function Media.ThemeIcon(name)
+    local own = ns.Themes and LibForeverThemes.Icon(ns.Themes.Current(), name)
+    return own and (own .. ".tga") or nil
+end
+
+-- The icon as the theme draws it: its own (untinted), else ours.
+function Media.Icon(name) return Media.ThemeIcon(name) or Media.OwnIcon(name) end
 
 Media.BLIZZARD = {
     font = {
@@ -47,7 +57,7 @@ Media.BLIZZARD = {
 -- readable).
 local Lib = LibForeverThemes
 local THEME_ART = { "Wood", "Tech", "Parchment", "Stone", "Glass", "Comic", "Frost", "Pixel", "Swiss", "Console",
-    "Pitwall" }
+    "Pitwall", "Classic2" }
 
 -- The library's tint of the backdrop file back (1: none).
 local function libTint(back)

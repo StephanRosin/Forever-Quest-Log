@@ -49,6 +49,8 @@ local function applyLook(win)
     local ink = ns.Themes.Icons() or {}
     local c, g = ink.idle or { 1, 1, 1 }, ink.grip or ACCENT
     win.close.icon:SetTexture(ink.close and Media.Icon(ink.close) or CLOSE)
+    win.gear.icon:SetTexture(Media.Icon("Gear"))
+    win.grip.icon:SetTexture(Media.Icon("Resize"))
     for _, b in ipairs({ win.close, win.gear, win.add }) do b.icon:SetVertexColor(c[1], c[2], c[3]) end
     win.grip.icon:SetVertexColor(g[1], g[2], g[3])
 end

@@ -97,6 +97,10 @@ local function layoutUnlocked()
     grip:ClearAllPoints()
     grip:SetPoint(right and "BOTTOMRIGHT" or "BOTTOMLEFT", frame, right and "BOTTOMRIGHT" or "BOTTOMLEFT", 0, 0)
     grip.icon:SetTexCoord(right and 0 or 1, right and 1 or 0, 0, 1)
+    -- A theme's own grip is gold already: untinted.
+    grip.icon:SetTexture(Media.Icon("Resize"))
+    local c = Media.ThemeIcon("Resize") and { 1, 1, 1 } or ACCENT
+    grip.icon:SetVertexColor(c[1], c[2], c[3])
 end
 
 -- The quest's item button at the row's top right, or hidden. Out of combat

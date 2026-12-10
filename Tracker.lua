@@ -141,7 +141,7 @@ local function headerButton(icon, tooltip, onClick, isActive)
     b.icon:SetSize(14, 14)
     b.icon:SetPoint("CENTER")
     b.icon:SetTexture(Media.Icon(icon))
-    b.tooltip, b.isActive = tooltip, isActive
+    b.iconName, b.tooltip, b.isActive = icon, tooltip, isActive
     b:RegisterForClicks("LeftButtonUp")
     b:SetScript("OnClick", function(self, mouse) onClick(self, mouse) end)
     b:SetScript("OnEnter", function(self)
@@ -373,6 +373,10 @@ local function layoutHeader(tracked)
     end
     header.line:SetShown(S("headerLine") and not state().collapsed)
     header.shine:SetShown(S("headerShine"))
+    -- The theme may draw its own icons (Media.Icon); the three below change with their state.
+    for _, b in ipairs(Tracker.HeaderButtons()) do
+        if b.iconName then b.icon:SetTexture(Media.Icon(b.iconName)) end
+    end
     header.collapse.icon:SetTexture(Media.Icon(state().collapsed and "ChevronDown" or "ChevronUp"))
     header.lock.icon:SetTexture(Media.Icon(S("locked") and "Lock" or "Unlock"))
     header.lock.activeColor = accent()

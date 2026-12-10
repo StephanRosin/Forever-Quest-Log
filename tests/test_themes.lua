@@ -411,7 +411,8 @@ local listed = {}
 for _, c in ipairs(themeRow.choices()) do listed[#listed + 1] = c.value end
 check("new: in the options' list, appended", table.concat(listed, " ", 10, 12), "SWISS CONSOLE PITWALL")
 check("framed: in the options' list, appended", listed[13], "GOBLIN")
-check("HD: not in the options' list (colours of their base)", listed[14], nil)
+check("classic 2.0: in the options' list, last", listed[14], "CLASSIC2")
+check("HD: not in the options' list (colours of their base)", listed[15], nil)
 -- Every theme and colour the menus offer has its name in every language.
 for code, strings in pairs(ns.Locales) do
     for _, id in ipairs(LibForeverThemes.SpecIds(Themes.SPECS)) do
@@ -522,7 +523,7 @@ local RINGS = {
     WOOD = "GOLD", TECH = "0.25/0.88/0.94/0.9", PARCHMENT = "0.29/0.2/0.12/1", RUNESTONE = "0.1/0.1/0.12/1",
     GLASS = "0.07/0.06/0.05/1", COMIC = "0.07/0.07/0.07/1", FROST = "0.86/0.96/1/0.8", PIXEL = "1/0.95/0.91/1",
     SWISS = "0.165/0.165/0.165/1", CONSOLE = "0.306/0.929/0.69/1", PITWALL = "0.043/0.047/0.055/1",
-    GOBLIN = "0.23/0.11/0.05/1",
+    GOBLIN = "0.23/0.11/0.05/1", CLASSIC2 = "0.55/0.4/0.16/1",
 }
 local RING_OVERRIDES = { CONSOLE = { AMBER = "1/0.69/0/1", PHOSPHOR = "0.224/1/0.078/1", VIOLET = "0.627/0.471/1/1" },
     PIXEL = { HANDHELD = "0.784/0.941/0.439/1" } }
@@ -843,8 +844,21 @@ local accent = Themes.Accent(S("headerColor"))
 local nr, ng = windows[2].name:GetTextColor()
 check("goblin: a note's title in the header's colour", nr == accent[1] and ng == accent[2], true)
 check("goblin: a level in a title as it is (outlined light text)", table.concat(Themes.TitleInk({ 1, 1, 1 }), "/"), "1/1/1")
+-- Classic 2.0: hammered gold frame, the slate title band stretched, gold
+-- corners, Friz throughout, and its own embossed icons drawn untinted.
+Themes.Switch("CLASSIC2")
+M.RunTimers()
+check("classic 2.0: fonts", S("titleFont") .. "/" .. S("objectiveFont"), "Friz Quadrata/Friz Quadrata")
+check("classic 2.0: gold frame", art.frame[1]:IsShown() and file(art.frame[1]), "Classic2Frame")
+check("classic 2.0: title band stretched", file(art.band) .. " " .. tostring(art.band:GetHorizTile()), "Classic2Banner false")
+check("classic 2.0: gold corners", art.ornaments[1]:IsShown() and file(art.ornaments[1]), "Classic2Corner")
+check("classic 2.0: its own icons", ns.Media.Icon("Gear"):match("[^\\]+$"), "Classic2IconGear.tga")
+check("classic 2.0: ours where it has none", ns.Media.Icon("Plus"):match("[^\\]+$"), "IconPlus.tga")
+ns.Notes.LayoutWindow(windows[2])
+check("classic 2.0: a note's gear is gold", file(windows[2].gear.icon), "Classic2IconGear.tga")
 Themes.Switch("SWISS")
 M.RunTimers()
+check("swiss: our icons again", ns.Media.Icon("Gear"):match("[^\\]+$"), "IconGear.tga")
 check("swiss after them: no frame, no ends", art.frame[1]:IsShown() or art.ends[1]:IsShown(), false)
 check("swiss: no frame, the box is the window", Themes.FrameInset(frame) .. " " .. frame.themeBox._points.TOPLEFT[3], "0 0")
 check("swiss after them: the band a colour again", art.band:GetHorizTile(), false)

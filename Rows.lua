@@ -259,8 +259,10 @@ function Rows.LayoutZone(row, entry, width, key, onToggle, cfg)
     local maxName = width - 60 - (entry.onAdd and 3 * LIST_BUTTON + 6 or 0)
     if row.name:GetStringWidth() > maxName then row.name:SetWidth(maxName) end
     row.count:SetText(entry.count or "")
-    row.chevron:SetTexture(Media.Icon(entry.collapsed and "ChevronRight" or "ChevronDown"))
-    row.chevron:SetVertexColor(c[1], c[2], c[3])
+    local chevron = entry.collapsed and "ChevronRight" or "ChevronDown"
+    row.chevron:SetTexture(Media.Icon(chevron))
+    -- A theme's own icon is gold already: untinted.
+    if Media.ThemeIcon(chevron) then row.chevron:SetVertexColor(1, 1, 1) else row.chevron:SetVertexColor(c[1], c[2], c[3]) end
     layoutListButtons(row, entry, c)
     row.rule:SetColorTexture(1, 1, 1, 1)
     row.rule:SetGradient("HORIZONTAL", CreateColor(0.78, 0.59, 0.13, 0.4), CreateColor(0.78, 0.59, 0.13, 0))
@@ -449,7 +451,7 @@ function Rows.IsNewQuest(questID)
 end
 
 -- Teal like Forever's logo; the glyph is white line art tinted by the markup.
-Rows.NEW_QUEST_MARK = "|T" .. Media.Icon("Infinity") .. ":0:0:0:0:32:32:0:32:0:32:77:217:204|t"
+Rows.NEW_QUEST_MARK = "|T" .. Media.OwnIcon("Infinity") .. ":0:0:0:0:32:32:0:32:0:32:77:217:204|t"
 
 -- The title text: "[34] Tiger Mastery", the level in its difficulty colour,
 -- and the infinity sign behind a quest Forever added.

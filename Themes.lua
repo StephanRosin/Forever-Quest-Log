@@ -170,6 +170,22 @@ Themes.SPECS = Lib.Specs({
             doneColor = { 0.56, 0.82, 0.31 } },
         art = { ornamentSize = 11, ornamentInset = 0, band = { height = 5 } },
     },
+    -- Classic 2.0: the gold options windows' look. Slate in a band of hammered
+    -- gold with gold corner brackets, the title on a slate band with a gold rim,
+    -- gold headings over light text. Its icons are embossed gold of their own
+    -- (Lib.Icon, Media.Icon), drawn untinted: the tones only dim and brighten.
+    CLASSIC2 = {
+        bar = "FQL Classic2",
+        look = { borderStyle = "FLAT", borderSize = 1, borderColor = Lib.THEMES.CLASSIC2.rim, cornerRadius = 0,
+            shadowEnabled = true, shadowSize = 12, shadowAlpha = 60, bgMode = "TEXTURE", bgTexture = "FQL Classic2",
+            bgAlpha = 100, headerShine = false, headerLine = false, headerColor = { 1, 0.82, 0 },
+            zoneColor = { 1, 0.82, 0 }, titleColor = { 0.96, 0.93, 0.86 },
+            objectiveColor = { 0.82, 0.8, 0.76 }, objectiveDoneColor = { 0.55, 0.53, 0.5 },
+            doneColor = { 0.45, 0.85, 0.3 } },
+        art = { ornamentSize = 16, ornamentInset = 0, band = {} },
+        icons = { idle = { 0.85, 0.85, 0.85 }, hover = { 1, 1, 1 }, on = { 1, 1, 1 }, off = { 0.5, 0.5, 0.5 },
+            grip = { 0.85, 0.85, 0.85 } },
+    },
 }, true)
 -- Glass HD is there to show its glass: the shade over it at 60 % (Glass: 90 %).
 Themes.SPECS.GLASS_HD.art.shade[4] = 0.6

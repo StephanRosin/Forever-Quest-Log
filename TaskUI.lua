@@ -41,7 +41,7 @@ local function newStepButton(field, icon, step)
     b:SetSize(STEPPER_W, FIELD_H / 2 - 1)
     b.icon = b:CreateTexture(nil, "ARTWORK")
     b.icon:SetAllPoints()
-    b.icon:SetTexture(ns.Media.Icon(icon))
+    b.icon:SetTexture(ns.Media.OwnIcon(icon))
     local function paint(colorKey)
         local c = Style.COLORS[colorKey]
         b.icon:SetVertexColor(c[1], c[2], c[3])
