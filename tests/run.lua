@@ -1739,7 +1739,16 @@ do
     check("blocked popup: shown next time", shown(), 2)
     for code, strings in pairs(ns.Locales) do
         check(code .. ": news text has no format codes", strings.NEWS_TEXT:find("%", 1, true), nil)
+        check(code .. ": try button named", type(strings.NEWS_TRY), "string")
     end
+    -- "Try it" switches to Classic 2.0; closing leaves the theme alone.
+    local before = ns.Themes.Current()
+    check("try: a theme other than Classic 2.0 first", before ~= "CLASSIC2", true)
+    StaticPopupDialogs.FOREVERQUESTLOG_NEWS.OnAccept()
+    check("try: Classic 2.0", ns.Themes.Current(), "CLASSIC2")
+    ns.Themes.Switch(before)
+    ns.ThemeSets().CLASSIC2 = nil  -- the later theme tests count the stored sets
+    M.RunTimers()
 end
 
 section("Task lists")

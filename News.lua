@@ -7,13 +7,22 @@ local L = ns.L
 local News = {}
 ns.News = News
 
-News.VERSION = "0.4.8"
+News.VERSION = "0.23.0"
 local SHOW_DELAY = 3    -- seconds: UIParent showing after the loading screen closes open windows
 local DIALOG = "FOREVERQUESTLOG_NEWS"
 
+-- "Try it": the new theme Classic 2.0 at once (through the hub when it
+-- sets this addon's theme); closing changes nothing.
+function News.Try()
+    if ns.Themes.FollowsHub() then return ns.Themes.OpenHub() end
+    ns.Themes.Switch("CLASSIC2")
+end
+
 StaticPopupDialogs[DIALOG] = {
     text = "",
-    button1 = OKAY or "OK",
+    button1 = L.NEWS_TRY,
+    button2 = CLOSE or "Close",
+    OnAccept = function() News.Try() end,
     timeout = 0, whileDead = true, hideOnEscape = true,
 }
 
