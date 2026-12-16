@@ -226,8 +226,12 @@ local function setFont(fs, path, size, outline, retries)
     fs:SetFont(Media.DEFAULT.font, size, outline)
     if path == Media.DEFAULT.font then return end
     if retries == 0 then
-        if not refusedFonts[path] then ns.Print(ns.L.MSG_FONT_FAILED:format(path)) end
-        refusedFonts[path] = true
+        -- The client loads a new file only for shown text: none to blame while
+        -- hidden, the next layout tries again.
+        if fs:IsVisible() and not refusedFonts[path] then
+            refusedFonts[path] = true
+            ns.Print(ns.L.MSG_FONT_FAILED:format(path))
+        end
         return
     end
     C_Timer.After(FONT_RETRY_DELAY, function()

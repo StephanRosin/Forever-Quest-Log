@@ -677,6 +677,22 @@ check("tried again: taken", (fs:GetFont()), cinzel)
 -- Measured with the client's font so far (a wide font broke titles over the next line).
 check("taken: tracker and focus laid out anew", relaid > 0, true)
 ns.Tracker.RefreshAll = refreshAll
+-- Refused on every try: reported once, and only for a shown text (the client
+-- loads no new file for a hidden one, e.g. while nothing is tracked).
+local print, failed = ns.Print, 0
+ns.Print = function() failed = failed + 1 end
+local function refusedText(shown)
+    refusals = math.huge
+    fs:SetShown(shown)
+    ns.Media.ApplyText(fs, { font = "Cinzel", size = 13, flag = "OUTLINE", color = { 1, 1, 1 } })
+    for _ = 1, 45 do M.RunTimers() end
+end
+refusedText(false)
+check("refused while hidden: no complaint", failed, 0)
+refusedText(true)
+refusedText(true)
+check("refused while shown: reported once", failed, 1)
+ns.Print, refusals = print, 0
 check("shipped fonts are listed", cinzel:find("Libs\\LibForeverThemes\\Media\\Fonts\\Cinzel", 1, true) ~= nil, true)
 
 -- "Apply to all Forever addons": only with another addon listed; puts it on
