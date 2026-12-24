@@ -787,7 +787,7 @@ function Tracker.Layout()
     -- Nothing tracked and locked: out of the way, as Blizzard's tracker.
     -- Unlocked always shows, so a hidden frame can be found again.
     local hasContent = #entries > 0 or (st.instance and st.onlyHere and #quests > 0)
-    layoutVisible = unlocked or (hasContent and not (st.collapsed and S("collapseHides")))
+    layoutVisible = unlocked or (hasContent and not (st.collapsed and Settings.CollapsedHeader() == "HIDE"))
     hiddenByRules = Tracker.HiddenByRules()
     applyVisibility()
     place()
@@ -1004,20 +1004,23 @@ end
 
 function Tracker.UpdateAlpha()
     if not frame then return end
+    local hovered = frame:IsMouseOver() and true or false
+    local collapsed = state().collapsed
     local alpha = 1
-    if S("locked") and not frame:IsMouseOver() and not (frame.moving or resizing) then
-        alpha = S("fadeAlpha") / 100
+    if S("locked") and not hovered and not (frame.moving or resizing) then
+        -- A transparent header still receives mouse-over and can be expanded.
+        local hoverOnly = collapsed and Settings.CollapsedHeader() == "HOVER"
+        alpha = hoverOnly and 0 or S("fadeAlpha") / 100
     end
     frame:SetAlpha(alpha)
-    local hovered = frame:IsMouseOver() and true or false
     if hovered ~= bgHovered then
         bgHovered = hovered
         if S("bgHover") then applyBackground() end
     end
-    Items.SetAlpha((state().collapsed or not frame:IsShown()) and 0 or alpha)
+    Items.SetAlpha((collapsed or not frame:IsShown()) and 0 or alpha)
     -- Hidden buttons stay clickable: the mouse over one is over the tracker,
     -- which shows them.
-    local icons = (S("headerIcons") ~= "HOVER" or frame:IsMouseOver() or frame.moving or resizing) and 1 or 0
+    local icons = (S("headerIcons") ~= "HOVER" or hovered or frame.moving or resizing) and 1 or 0
     for _, b in ipairs(Tracker.HeaderButtons()) do b:SetAlpha(icons) end
 end
 

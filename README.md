@@ -9,6 +9,11 @@ objective, tracked recipes, and everything Blizzard's tracker does on a click
 In dungeons and raids it collapses to its header, and it can show only the
 quests of the dungeon you are in.
 
+Under **Layout → When collapsed**, choose whether to keep the header visible,
+show it only on mouse-over, or hide it completely. With mouse-over enabled,
+move the pointer over the locked tracker's header and click the arrow to expand.
+The expanded tracker keeps its usual opacity.
+
 Options window (gear in the header, minimap button or `/fql`), profiles,
 export/import, and English, German, Spanish and French.
 

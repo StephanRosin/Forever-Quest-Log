@@ -236,7 +236,20 @@ local function layoutRows()
         num("width", "OPT_WIDTH"),
         num("height", "OPT_HEIGHT"),
         check("fitContent", "OPT_FIT_CONTENT"),
-        check("collapseHides", "OPT_COLLAPSE_HIDES"),
+        {
+            type = "select", label = "OPT_COLLAPSED",
+            choices = function()
+                return {
+                    { value = "SHOW", label = L.COLLAPSED_SHOW },
+                    { value = "HOVER", label = L.COLLAPSED_HOVER },
+                    { value = "HIDE", label = L.COLLAPSED_HIDE },
+                }
+            end,
+            get = Settings.CollapsedHeader,
+            set = function(mode)
+                Settings.SetMany({ collapseHides = mode == "HIDE", collapseHover = mode == "HOVER" })
+            end,
+        },
         visibleIf({ type = "text", label = "OPT_COLLAPSE_HIDES_HINT", height = 40 }, function() return S("collapseHides") end),
         choice("grow", "OPT_GROW", { "DOWN", "UP" }, "GROW_"),
         num("scale", "OPT_SCALE", "%", 5),

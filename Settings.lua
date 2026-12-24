@@ -32,6 +32,7 @@ Settings.DEFAULTS = {
     grow = "DOWN",          -- DOWN (top edge fixed) or UP (bottom edge fixed)
     fitContent = false,      -- shrink to the content, never above height
     collapseHides = false,   -- collapsed hides the header too
+    collapseHover = false,   -- keep the header available on mouse-over
     locked = true,
     scale = 100,            -- percent
 
@@ -365,6 +366,12 @@ function Settings.SetMany(values)
         db[key] = value
     end
     Settings.Changed(nil)
+end
+
+-- Keep the original hide flag for existing profiles and shared settings.
+function Settings.CollapsedHeader()
+    if Settings.Get("collapseHides") then return "HIDE" end
+    return Settings.Get("collapseHover") and "HOVER" or "SHOW"
 end
 
 -- Locks or unlocks the tracker and the focus frame together (the header's
