@@ -198,6 +198,20 @@ function ns.SwitchProfile(name)
     return true
 end
 
+-- settings as the profile `name`, and onto it (Suite.lua). A name in use is
+-- refused unless replace says it is the caller's own.
+function ns.PutProfile(name, settings, replace, sets)
+    Init()
+    local profiles = ForeverQuestLogProfiles.profiles
+    if profiles[name] and not replace then return nil, "TAKEN" end
+    profiles[name] = Copy(settings)
+    ForeverQuestLogProfiles.themeSets = ForeverQuestLogProfiles.themeSets or {}
+    ForeverQuestLogProfiles.themeSets[name] = Copy(sets)
+    ForeverQuestLogChar.active = name
+    applyLook()
+    return true
+end
+
 -- Copies another profile into the active one; you stay on your own profile.
 function ns.CopyProfileFrom(name)
     Init()
